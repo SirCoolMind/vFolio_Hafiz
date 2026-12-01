@@ -6,7 +6,7 @@ export const SkillsSection: React.FC = () => {
     <section
       id="skills"
       style={{ backgroundColor: "rgb(var(--skills-bg))" }}
-      className="section-panel text-white px-6 md:px-12 py-10 md:py-14"
+      className="section-panel text-white px-5 md:px-12 py-6 md:py-9"
     >
       {/* Refined subtle dark background grid (no light leaking) */}
       <div className="absolute inset-0 bg-[radial-gradient(rgb(var(--ink)/0.06)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none opacity-40" />
@@ -18,14 +18,14 @@ export const SkillsSection: React.FC = () => {
             <div>
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 mb-3">
                 <span className="text-xs font-mono font-bold tracking-widest text-white/65 whitespace-nowrap">
-                  (01)
+                  (02)
                 </span>
                 <span className="font-serif italic text-lg text-white/60 whitespace-nowrap">
                   architectural stack
                 </span>
               </div>
 
-              <h2 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-white">
+              <h2 className="text-4xl md:text-5xl font-light tracking-tight text-white">
                 Software <span className="skills-accent font-bold bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">Skills</span>
               </h2>
             </div>

@@ -7,6 +7,7 @@ export interface Chapter {
 
 // Reading order of the page. The Hero is the cover, so it is not a chapter.
 export const CHAPTERS: Chapter[] = [
+  { id: "deliverables", label: "Deliverables" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },

@@ -360,7 +360,7 @@ export const TechIcon: React.FC<TechIconProps> = ({ skill, className = "", size 
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center flex-shrink-0 transition-transform duration-200 bg-stage border border-white/10 text-white ${sizeClasses} ${className}`}
+      className={`logo-plate relative inline-flex items-center justify-center flex-shrink-0 transition-transform duration-200 border border-white/10 ${sizeClasses} ${className}`}
       style={{
         boxShadow: "0 2px 4px rgb(0 0 0 / 0.18)",
       }}

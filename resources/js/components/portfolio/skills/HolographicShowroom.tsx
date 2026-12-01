@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { RICH_SKILLS, RichSkill } from "./skills-data";
+import { RICH_SKILLS, RichSkill, CATEGORY_ACCENT } from "./skills-data";
 import { TechIcon } from "./TechIcon";
 import {
   Sparkles,
@@ -50,9 +50,8 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
   const categories = [
     {
       title: "Front-End Presentation",
-      icon: <Zap className="w-5 h-5 text-emerald-400" />,
-      topBorder: "border-t-emerald-500",
-      iconBadge: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+      icon: <Zap className="w-5 h-5" />,
+      accent: "accent-frontend",
       totalCount: 5,
       summary: "High-performance reactive interfaces and asset compilation engines built with Vue 3, React, Vite, NPM, and PNPM.",
       row1: [
@@ -67,9 +66,8 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
     },
     {
       title: "Backend Presentation",
-      icon: <Server className="w-5 h-5 text-rose-400" />,
-      topBorder: "border-t-rose-500",
-      iconBadge: "bg-rose-500/10 text-rose-400 border-rose-500/20",
+      icon: <Server className="w-5 h-5" />,
+      accent: "accent-backend",
       totalCount: 7,
       summary: "Enterprise service architecture, 1,000+ pgs/sec LaTeX pipeline, Node.js runtime, MySQL indexing, ClickHouse, and Redis.",
       row1: [
@@ -86,9 +84,8 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
     },
     {
       title: "DevOps & Runtime Infra",
-      icon: <Terminal className="w-5 h-5 text-sky-400" />,
-      topBorder: "border-t-sky-500",
-      iconBadge: "bg-sky-500/10 text-sky-400 border-sky-500/20",
+      icon: <Terminal className="w-5 h-5" />,
+      accent: "accent-devops",
       totalCount: 6,
       summary: "GitLab DevSecOps automation, Git flow, ETL pipelines (Talend, Apache HOP), Docker, Laragon, and Linux administration.",
       row1: [
@@ -104,9 +101,8 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
     },
     {
       title: "AI & Autonomous Workflows",
-      icon: <Sparkles className="w-5 h-5 text-purple-400" />,
-      topBorder: "border-t-purple-500",
-      iconBadge: "bg-purple-500/10 text-purple-400 border-purple-500/20",
+      icon: <Sparkles className="w-5 h-5" />,
+      accent: "accent-ai",
       totalCount: 5,
       summary: "Google Antigravity agentic workflows, Claude Code CLI agent, DeepSeek reasoning, Local Agents, and NVIDIA GPU acceleration.",
       row1: [
@@ -179,7 +175,7 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
               <span className="font-bold text-xs text-white">
                 {skill.fullName}
               </span>
-              <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded border uppercase font-medium ${skill.badgeStyle}`}>
+              <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded border uppercase font-medium accent-badge ${CATEGORY_ACCENT[skill.category]}`}>
                 {skill.tag}
               </span>
             </div>
@@ -195,9 +191,9 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5 md:space-y-6">
       {/* Title + moving tech ribbons: side by side on desktop, stacked when narrow */}
-      <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10">
+      <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-10">
       {header && <div className="shrink-0">{header}</div>}
       {/* Dual Infinite Marquee Ribbons ("Iconic Moving Box") */}
       <div className="relative flex-1 min-w-0 py-4 overflow-hidden rounded-2xl bg-stage border border-white/10">
@@ -218,7 +214,7 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
               <span className="text-xs font-semibold text-white/90 group-hover:text-white whitespace-nowrap">
                 {skill.marqueeName || skill.fullName || skill.name}
               </span>
-              <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${skill.badgeStyle}`}>
+              <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border accent-badge ${CATEGORY_ACCENT[skill.category]}`}>
                 {skill.tag}
               </span>
             </div>
@@ -240,7 +236,7 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
               <span className="text-xs font-semibold text-white/90 group-hover:text-white whitespace-nowrap">
                 {skill.marqueeName || skill.fullName || skill.name}
               </span>
-              <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${skill.badgeStyle}`}>
+              <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border accent-badge ${CATEGORY_ACCENT[skill.category]}`}>
                 {skill.tag}
               </span>
             </div>
@@ -250,17 +246,18 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
       </div>
 
       {/* Holographic Category Cards (Sleek Dark Obsidian Cards with 2px Top Accent Line - No Light Leaking!) */}
-      <div className="grid grid-cols-1 min-[1440px]:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 min-[1440px]:grid-cols-2 gap-4 md:gap-5">
         {categories.map((cat) => (
           <div
             key={cat.title}
-            className={`relative p-6 sm:p-8 rounded-3xl bg-stage border border-white/[0.1] border-t-2 ${cat.topBorder} hover:border-white/20 transition-all duration-300 shadow-2xl flex flex-col justify-between`}
+            className={`${cat.accent} relative p-5 sm:p-7 rounded-3xl bg-stage border border-[rgb(var(--accent)/0.22)] hover:border-[rgb(var(--accent)/0.5)] transition-colors duration-300 shadow-[0_18px_40px_-24px_rgb(0_0_0/0.45)] flex flex-col justify-between`}
+            style={{ backgroundImage: "radial-gradient(120% 60% at 0% 0%, rgb(var(--accent) / 0.07), transparent 60%)" }}
           >
             <div>
               {/* Header */}
               <div className="relative z-10 flex items-center justify-between pb-4 mb-4 border-b border-white/10">
                 <div className="flex items-center gap-3.5">
-                  <div className={`p-2.5 sm:p-3 rounded-2xl border shadow-inner ${cat.iconBadge}`}>
+                  <div className="p-2.5 sm:p-3 rounded-2xl border accent-badge">
                     {cat.icon}
                   </div>
                   <div>

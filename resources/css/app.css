@@ -12,12 +12,21 @@
   --panel: 24 25 30;      /* framed section surface */
   --ink: 242 240 235;     /* text + strokes */
   --rail-fill: 242 240 235;
-  --skills-bg: 7 9 19;
-  --stage: 9 13 21;
-  --stage-pill: 16 20 30;
-  --stage-pill-hover: 20 24 36;
-  --stage-pill-active: 22 27 40;
+  /* Skills uses the same surfaces as every other section: panel, then cards at panel + 2% ink */
+  --skills-bg: var(--panel);
+  --stage: 28 29 34;
+  --stage-pill: 35 36 42;
+  --stage-pill-hover: 41 42 49;
+  --stage-pill-active: 45 46 53;
   --glow: 255 255 255;
+  /* Stack-layer accents: one cool sweep that continues the emerald-to-cyan brand accent */
+  --cat-frontend: 52 211 153;
+  --cat-backend: 34 211 238;
+  --cat-devops: 96 165 250;
+  --cat-ai: 167 139 250;
+  /* Brand logos are drawn for light backgrounds, so their tile stays light */
+  --logo-plate: 228 226 220;
+  --logo-ink: 20 21 24;
   color-scheme: dark;
 }
 
@@ -26,12 +35,18 @@
   --panel: 250 249 246;
   --ink: 20 21 24;
   --rail-fill: 20 21 24;
-  --skills-bg: 241 239 233;
-  --stage: 250 249 246;
-  --stage-pill: 244 242 237;
+  --skills-bg: var(--panel);
+  --stage: 245 244 242;
+  --stage-pill: 250 249 246;
   --stage-pill-hover: 255 255 255;
   --stage-pill-active: 255 255 255;
   --glow: 20 21 24;
+  --cat-frontend: 4 120 87;
+  --cat-backend: 14 116 144;
+  --cat-devops: 29 78 216;
+  --cat-ai: 109 40 217;
+  --logo-plate: 255 255 255;
+  --logo-ink: 20 21 24;
   color-scheme: light;
 }
 
@@ -272,6 +287,23 @@ body {
 [data-theme="light"] .text-purple-400:not([data-theme="dark"] *) { color: #7e22ce; }
 [data-theme="light"] .text-rose-300:not([data-theme="dark"] *),
 [data-theme="light"] .text-rose-400:not([data-theme="dark"] *) { color: #be123c; }
+
+/* Stack-layer accent: set --accent with one of the .accent-* classes */
+.accent-frontend { --accent: var(--cat-frontend); }
+.accent-backend { --accent: var(--cat-backend); }
+.accent-devops { --accent: var(--cat-devops); }
+.accent-ai { --accent: var(--cat-ai); }
+
+.accent-badge {
+  color: rgb(var(--accent));
+  background-color: rgb(var(--accent) / 0.1);
+  border-color: rgb(var(--accent) / 0.3);
+}
+
+.logo-plate {
+  background-color: rgb(var(--logo-plate));
+  color: rgb(var(--logo-ink));
+}
 
 /* Skills heading accent: same emerald-to-cyan idea, deep enough to read on paper */
 [data-theme="light"] .skills-accent {

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { CustomCursor } from "./CustomCursor";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
+import { DeliverablesSection } from "./DeliverablesSection";
 import { SkillsSection } from "./SkillsSection";
 import { ExperienceSection } from "./ExperienceSection";
 import { EducationSection } from "./EducationSection";
@@ -95,6 +96,7 @@ export const PortfolioView: React.FC = () => {
           <HeroSection />
           {showBelowFold && (
             <div className="space-y-3 sm:space-y-4">
+              <DeliverablesSection />
               <SkillsSection />
               <ExperienceSection />
               <EducationSection />

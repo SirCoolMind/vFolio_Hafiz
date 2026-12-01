@@ -109,16 +109,16 @@ const ScreenshotCarousel: React.FC<{ project: ProjectShowcase }> = ({ project })
 // Standalone pages render this as their only section, so the title becomes the page <h1>.
 export const ProjectsSection: React.FC<{ headingAs?: "h1" | "h2" }> = ({ headingAs: Heading = "h2" }) => {
   return (
-    <section id="work" className="section-panel text-white px-5 md:px-12 py-8 md:py-14">
+    <section id="work" className="section-panel text-white px-5 md:px-12 py-6 md:py-9">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 lg:gap-6 mb-6 md:mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 lg:gap-6 mb-5 md:mb-7">
           <div>
             <div className="flex items-baseline gap-2 mb-3">
-              <span className="text-xs font-mono font-bold tracking-widest text-white/65">(04)</span>
+              <span className="text-xs font-mono font-bold tracking-widest text-white/65">(05)</span>
               <span className="font-serif italic text-lg text-white/60">side quests</span>
             </div>
-            <Heading className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-white">
+            <Heading className="text-4xl md:text-5xl font-light tracking-tight text-white">
               Things I&apos;ve <span className="font-bold">built</span>
             </Heading>
           </div>
@@ -128,11 +128,11 @@ export const ProjectsSection: React.FC<{ headingAs?: "h1" | "h2" }> = ({ heading
           </p>
         </div>
 
-        <div className="space-y-10 md:space-y-8">
+        <div className="space-y-8 md:space-y-5">
           {PORTFOLIO_DATA.projects.map((project, idx) => (
             <article
               key={project.id}
-              className="md:p-8 md:rounded-3xl md:border md:border-white/10 md:bg-white/[0.02] md:hover:border-white/30 transition-colors duration-300"
+              className="md:p-7 md:rounded-3xl md:border md:border-white/10 md:bg-white/[0.02] md:hover:border-white/30 transition-colors duration-300"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-8 items-center">
                 <div className={`lg:col-span-7 ${idx % 2 === 1 ? "lg:order-2" : ""}`}>

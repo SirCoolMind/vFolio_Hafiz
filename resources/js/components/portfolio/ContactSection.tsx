@@ -93,10 +93,10 @@ export const ContactSection: React.FC<{ headingAs?: "h1" | "h2" }> = ({ headingA
   return (
     <section
       id="contact"
-      className="section-panel text-white px-6 md:px-12 py-10 md:py-14"
+      className="section-panel text-white px-5 md:px-12 py-6 md:py-9"
     >
       {/* Marquee Header Banner */}
-      <div className="mb-10 -mx-6 md:-mx-12 -mt-10 md:-mt-14 overflow-hidden py-4 border-y border-white/10 bg-white/[0.02]">
+      <div className="mb-6 md:mb-8 -mx-5 md:-mx-12 -mt-6 md:-mt-9 overflow-hidden py-3 md:py-4 border-y border-white/10 bg-white/[0.02]">
         <div className="animate-marquee whitespace-nowrap text-3xl sm:text-5xl font-serif italic text-white/60">
           {[...marqueeSet, ...marqueeSet, ...marqueeSet, ...marqueeSet].map((phrase, i) => (
             <span key={i} className="pr-10" aria-hidden={i >= marqueeSet.length}>
@@ -107,18 +107,18 @@ export const ContactSection: React.FC<{ headingAs?: "h1" | "h2" }> = ({ headingA
       </div>
 
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
           {/* Left Column: Direct info */}
           <div className="lg:col-span-5 flex flex-col">
             <div className="flex items-baseline gap-2 mb-3">
               <span className="text-xs font-mono font-bold tracking-widest text-white/65">
-                (06)
+                (07)
               </span>
               <span className="font-serif italic text-lg text-white/60">
                 thank you for visiting me
               </span>
             </div>
-            <Heading className="text-4xl sm:text-5xl font-light tracking-tight text-white mb-5">
+            <Heading className="text-4xl md:text-5xl font-light tracking-tight text-white mb-4">
               Let&apos;s make <br />
               <span className="font-bold">magic happen!</span>
             </Heading>

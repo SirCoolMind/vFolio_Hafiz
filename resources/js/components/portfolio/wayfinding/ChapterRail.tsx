@@ -12,7 +12,7 @@ const ROW = 40; // px between chapter nodes
 export const ChapterRail: React.FC<SectionProgress> = ({ page, progress, active }) => {
   const pct = Math.round(page * 100);
   const spine = (CHAPTERS.length - 1) * ROW;
-  // Chapters read so far, as fractional node units (0 = Skills node, 6 = Contact node)
+  // Chapters read so far, as fractional node units (0 = Deliverables node, 6 = Contact node)
   const units = Math.min(
     CHAPTERS.length - 1,
     progress.reduce((sum, p) => sum + p, 0)
