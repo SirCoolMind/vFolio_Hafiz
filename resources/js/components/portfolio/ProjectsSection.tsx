@@ -124,7 +124,7 @@ export const ProjectsSection: React.FC<{ headingAs?: "h1" | "h2" }> = ({ heading
           </div>
 
           <p className="text-sm md:text-base text-white/60 font-sans max-w-md leading-relaxed">
-            Personal AI tools I build on my own time. Private and local-first, so your data stays on your own device.
+            Tools I build on my own time for problems I actually have. Private by default, so your data stays on your own device.
           </p>
         </div>
 

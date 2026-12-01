@@ -96,7 +96,7 @@ export const DeliverablesSection: React.FC = () => {
               <span className="font-serif italic text-lg text-white/60">the receipts</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-light tracking-tight text-white">
-              Proof, not <span className="font-bold">promises</span>
+              The work, in <span className="font-bold">numbers</span>
             </h2>
           </div>
 

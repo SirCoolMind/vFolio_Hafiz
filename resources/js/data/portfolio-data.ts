@@ -215,6 +215,30 @@ export const PORTFOLIO_DATA = {
 
   projects: [
     {
+      id: "raincheck",
+      title: "RainCheck",
+      tagline: "A rain forecast that follows your drive",
+      description:
+        "Answers one question for a daily drive anywhere in Malaysia: will it rain on my route when I leave? It cuts the drive into ~5-minute stretches and forecasts each one for the moment you reach it, so a dry start and a wet highway show up as exactly that.",
+      highlights: [
+        "Five weather models vote on every stretch, live radar can raise or lower the call, and you see how many sources agree",
+        "Suggests the best time to leave and compares every departure stretch by stretch",
+        "Installs on your phone as a PWA with no account: trips stay on your device, move by share link, and the last answer works offline",
+      ],
+      tech: ["TypeScript", "Vite", "MapLibre GL", "PWA", "PHP", "Playwright"],
+      liveUrl: "https://raincheck.hafizr.com",
+      githubUrl: "https://github.com/SirCoolMind/raincheck",
+      screenshots: [
+        { src: "/assets/img/projects/raincheck/01-answer-and-route.webp", caption: "The answer first, then your drive in 5-minute stretches and the route coloured by rain" },
+        { src: "/assets/img/projects/raincheck/02-phone-app.webp", caption: "On your phone: installs as an app (PWA), in light or dark" },
+        { src: "/assets/img/projects/raincheck/03-best-time-to-leave.webp", caption: "Best time to leave, with radar across the whole Klang Valley" },
+        { src: "/assets/img/projects/raincheck/04-sources-agree.webp", caption: "Do the sources agree? One dot per source, with radar from an hour earlier" },
+        { src: "/assets/img/projects/raincheck/05-radar-and-wind.webp", caption: "Radar from two hours back and a wider-area map with surface wind" },
+        { src: "/assets/img/projects/raincheck/06-source-health.webp", caption: "Settings: live health of every data source" },
+        { src: "/assets/img/projects/raincheck/07-dark-mode.webp", caption: "Dark mode, zoomed in on the Putrajaya end of the drive" },
+      ],
+    },
+    {
       id: "purecut",
       title: "PureCut",
       tagline: "In-browser AI background remover",

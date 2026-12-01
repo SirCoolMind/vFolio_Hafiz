@@ -29,8 +29,8 @@ class HomeController extends Controller
             'description' => 'Senior PHP and Lead Programmer with 5+ years building Laravel, Vue.js and Node.js systems in Malaysia. First Class Computer Science graduate from UiTM.',
         ],
         'work' => [
-            'title' => 'Projects by Muhammad Hafiz Ruslan | PureCut & NoteRecall',
-            'description' => 'Side projects by Muhammad Hafiz Ruslan: PureCut, an in-browser AI background remover, and NoteRecall, a local-first meeting transcriber for Malay and English.',
+            'title' => 'Projects by Muhammad Hafiz Ruslan | RainCheck, PureCut & NoteRecall',
+            'description' => 'Side projects by Muhammad Hafiz Ruslan: RainCheck (rain on your daily drive), PureCut (in-browser background remover) and NoteRecall (local meeting transcriber).',
         ],
         'contact' => [
             'title' => 'Contact Muhammad Hafiz Ruslan | Hire a Full-Stack Developer',
