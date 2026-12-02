@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { RICH_SKILLS, RichSkill, CATEGORY_ACCENT } from "./skills-data";
 import { TechIcon } from "./TechIcon";
 import {
@@ -15,6 +15,32 @@ interface GridSkillItem {
 
 export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ header }) => {
   const [activeHighlight, setActiveHighlight] = useState<RichSkill>(RICH_SKILLS[0]);
+  const [openTooltipId, setOpenTooltipId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (openTooltipId === null) {
+      return;
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!(event.target instanceof Element && event.target.closest("[data-skill-pill]"))) {
+        setOpenTooltipId(null);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenTooltipId(null);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [openTooltipId]);
 
   // Track 1 and Track 2 for dual-direction infinite marquee ribbons
   const track1 = [
@@ -117,15 +143,27 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
     },
   ];
 
-  // OCD-Precision Skill Pill: Rigid grid width, zero layout shifts, floating hover popup tooltip (no percentage verified)
-  const renderGridSkill = (item: GridSkillItem) => {
+  // OCD-Precision Skill Pill: Rigid grid width, zero layout shifts, floating hover/tap popup tooltip
+  const renderGridSkill = (item: GridSkillItem, tooltipAlignClass: string) => {
     const { skill, colSpan } = item;
     const isSelected = activeHighlight.id === skill.id;
+    const isTooltipOpen = openTooltipId === skill.id;
+    const tooltipVisibility = isTooltipOpen
+      ? "opacity-100 translate-y-0"
+      : "opacity-0 translate-y-1 group-hover/pill:opacity-100 group-hover/pill:translate-y-0";
 
     return (
-      <div key={skill.id} className={`${colSpan} relative group/pill`}>
+      <div
+        key={skill.id}
+        data-skill-pill
+        className={`${colSpan} relative group/pill hover:z-30 ${isTooltipOpen ? "z-30" : ""}`}
+      >
         <button
-          onClick={() => setActiveHighlight(skill)}
+          onClick={() => {
+            setActiveHighlight(skill);
+            setOpenTooltipId((prev) => (prev === skill.id ? null : skill.id));
+          }}
+          aria-expanded={isTooltipOpen}
           className={`relative w-full h-11 px-2 sm:px-3 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 sm:gap-2.5 text-xs text-white/90 cursor-pointer overflow-hidden ${
             isSelected
               ? "bg-stage-pill-active border border-white/40 shadow-[0_0_20px_rgb(var(--glow)/0.16),inset_0_1px_1px_rgb(var(--glow)/0.3)]"
@@ -168,10 +206,13 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
           </span>
         </button>
 
-        {/* Floating Pop-up Tooltip: Hover only, Zero effect on pill width or layout, percentage removed */}
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 pointer-events-none z-50 opacity-0 group-hover/pill:opacity-100 transition-all duration-200 translate-y-1 group-hover/pill:translate-y-0 flex flex-col items-center">
-          <div className="px-3.5 py-2 rounded-xl bg-stage border border-white/20 shadow-[0_12px_28px_rgb(0_0_0/0.35)] backdrop-blur-xl whitespace-nowrap text-left">
-            <div className="flex items-center gap-2">
+        {/* Floating Pop-up Tooltip: Hover or Tap, Zero effect on pill width or layout, anchored within card bounds */}
+        <div
+          role="tooltip"
+          className={`absolute bottom-full mb-2 w-max pointer-events-none z-50 transition-all duration-200 ${tooltipAlignClass} ${tooltipVisibility}`}
+        >
+          <div className="px-3.5 py-2 rounded-xl bg-stage border border-white/20 shadow-[0_12px_28px_rgb(0_0_0/0.35)] backdrop-blur-xl text-left">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="font-bold text-xs text-white">
                 {skill.fullName}
               </span>
@@ -183,11 +224,60 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
               <span>{skill.experience} production tenure</span>
             </div>
           </div>
-          {/* Tooltip Caret Pointer */}
-          <div className="w-2 h-2 -mt-1 rotate-45 bg-stage border-r border-b border-white/20" />
         </div>
+        {/* Caret stays centered over the pill even when the box is left/right-anchored */}
+        <div
+          aria-hidden="true"
+          className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-2 h-2 rotate-45 bg-stage border-r border-b border-white/20 pointer-events-none z-[51] transition-all duration-200 ${tooltipVisibility}`}
+        />
       </div>
     );
+  };
+
+  const renderGridRow = (items: GridSkillItem[]) => {
+    let mobileCol = 0;
+    let smCol = 0;
+
+    return items.map((item) => {
+      const mobileMatch = item.colSpan.match(/\bcol-span-(\d+)\b/);
+      const smMatch = item.colSpan.match(/\bsm:col-span-(\d+)\b/);
+      const mobileSpan = mobileMatch ? Number(mobileMatch[1]) : 12;
+      const smSpan = smMatch ? Number(smMatch[1]) : mobileSpan;
+
+      if (mobileCol + mobileSpan > 12) {
+        mobileCol = 0;
+      }
+      if (smCol + smSpan > 12) {
+        smCol = 0;
+      }
+
+      let mobileAlign: string;
+      if (mobileSpan >= 12) {
+        mobileAlign = "left-1/2 -translate-x-1/2 max-w-full";
+      } else if (mobileCol === 0) {
+        mobileAlign = "left-0 max-w-[calc(200%+0.625rem)]";
+      } else if (mobileCol + mobileSpan >= 12) {
+        mobileAlign = "right-0 max-w-[calc(200%+0.625rem)]";
+      } else {
+        mobileAlign = "left-1/2 -translate-x-1/2 max-w-[calc(200%+0.625rem)]";
+      }
+
+      let smAlign: string;
+      if (smSpan >= 12) {
+        smAlign = "sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:max-w-xs";
+      } else if (smCol === 0) {
+        smAlign = "sm:left-0 sm:right-auto sm:translate-x-0 sm:max-w-xs";
+      } else if (smCol + smSpan >= 12) {
+        smAlign = "sm:left-auto sm:right-0 sm:translate-x-0 sm:max-w-xs";
+      } else {
+        smAlign = "sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:max-w-xs";
+      }
+
+      mobileCol = (mobileCol + mobileSpan) % 12;
+      smCol = (smCol + smSpan) % 12;
+
+      return renderGridSkill(item, `${mobileAlign} ${smAlign}`);
+    });
   };
 
   return (
@@ -255,9 +345,9 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
           >
             <div>
               {/* Header */}
-              <div className="relative z-10 flex items-center justify-between pb-4 mb-4 border-b border-white/10">
-                <div className="flex items-center gap-3.5">
-                  <div className="p-2.5 sm:p-3 rounded-2xl border accent-badge">
+              <div className="relative z-10 flex items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="shrink-0 p-2.5 sm:p-3 rounded-2xl border accent-badge">
                     {cat.icon}
                   </div>
                   <div>
@@ -267,7 +357,7 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
                   </div>
                 </div>
 
-                <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/60">
+                <span className="shrink-0 whitespace-nowrap inline-flex items-center justify-center text-center text-xs font-mono px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-white/60 leading-none">
                   {cat.totalCount} Cores
                 </span>
               </div>
@@ -282,12 +372,12 @@ export const HolographicShowroom: React.FC<{ header?: React.ReactNode }> = ({ he
             <div className="relative z-10 space-y-2.5">
               {/* Row 1 (12 Columns Total) */}
               <div className="grid grid-cols-12 gap-2.5">
-                {cat.row1.map(renderGridSkill)}
+                {renderGridRow(cat.row1)}
               </div>
 
               {/* Row 2 (12 Columns Total) */}
               <div className="grid grid-cols-12 gap-2.5">
-                {cat.row2.map(renderGridSkill)}
+                {renderGridRow(cat.row2)}
               </div>
             </div>
           </div>
