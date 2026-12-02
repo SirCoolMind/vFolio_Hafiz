@@ -7,15 +7,15 @@ export const TestimonialSection: React.FC = () => {
   if (!t) return null;
 
   return (
-    <section id="words" className="section-panel text-white px-6 md:px-12 py-10 md:py-14">
+    <section id="words" className="section-panel text-white px-5 md:px-12 py-6 md:py-9">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Endorsement */}
         <div className="lg:col-span-7 order-2 lg:order-1">
-          <span className="text-xs uppercase font-mono tracking-widest text-white/60 block mb-6">
+          <span className="text-xs uppercase font-mono tracking-widest text-white/60 block mb-4">
             Endorsement • {t.company}
           </span>
 
-          <blockquote className="text-2xl sm:text-3xl lg:text-4xl font-serif italic leading-tight text-white/95 mb-8 text-balance">
+          <blockquote className="text-2xl sm:text-3xl lg:text-4xl font-serif italic leading-tight text-white/95 mb-5 text-balance">
             &ldquo;{t.quote}&rdquo;
           </blockquote>
 

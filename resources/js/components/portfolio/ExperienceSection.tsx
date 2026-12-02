@@ -6,21 +6,21 @@ export const ExperienceSection: React.FC = () => {
   return (
     <section
       id="experience"
-      className="section-panel text-white px-6 md:px-12 py-10 md:py-14"
+      className="section-panel text-white px-5 md:px-12 py-6 md:py-9"
     >
       <div className="max-w-7xl mx-auto">
         {/* Editorial-style Numbered Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-6 mb-5 md:mb-7">
           <div>
             <div className="flex items-baseline gap-2 mb-3">
               <span className="text-xs font-mono font-bold tracking-widest text-white/65">
-                (02)
+                (03)
               </span>
               <span className="font-serif italic text-lg text-white/60">
                 the journey
               </span>
             </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-white">
+            <h2 className="text-4xl md:text-5xl font-light tracking-tight text-white">
               Work <span className="font-bold">experience</span>
             </h2>
           </div>
@@ -31,15 +31,15 @@ export const ExperienceSection: React.FC = () => {
         </div>
 
         {/* Chronological Career Timeline List with Alternating Images */}
-        <div className="space-y-8">
+        <div className="space-y-4 md:space-y-5">
           {PORTFOLIO_DATA.workExperience.map((exp, index) => {
             const isEven = index % 2 === 0;
             return (
               <div
                 key={`${exp.company}-${exp.period}`}
-                className="p-6 md:p-8 rounded-2xl md:rounded-3xl border border-white/10 bg-white/[0.02] hover:border-white/30 transition-all duration-300 group"
+                className="p-5 md:p-7 rounded-2xl md:rounded-3xl border border-white/10 bg-white/[0.02] hover:border-white/30 transition-all duration-300 group"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
                   {/* Text Details Column */}
                   <div className={`lg:col-span-7 flex flex-col justify-between ${!isEven && exp.image ? "lg:order-2" : "lg:order-1"}`}>
                     <div>
@@ -88,7 +88,7 @@ export const ExperienceSection: React.FC = () => {
                     </div>
 
                     {/* Technologies Applied */}
-                    <div className="mt-6 pt-4 border-t border-white/5 flex flex-wrap items-center gap-1.5">
+                    <div className="mt-5 pt-4 border-t border-white/5 flex flex-wrap items-center gap-1.5">
                       <span className="text-[10px] font-mono text-white/60 mr-1.5">
                         Stack:
                       </span>

@@ -24,6 +24,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection: activeProp = "hom
 
   const navLinks = [
     { label: "Home", href: "/#home" },
+    { label: "Deliverables", href: "/#deliverables" },
     { label: "Skills", href: "/#skills" },
     { label: "Experience", href: "/#experience" },
     { label: "Education", href: "/#education" },

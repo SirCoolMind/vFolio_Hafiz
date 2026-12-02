@@ -4,6 +4,7 @@ import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { ExperienceSection } from "./ExperienceSection";
 import { EducationSection } from "./EducationSection";
+import { DeliverablesSection } from "./DeliverablesSection";
 import { SkillsSection } from "./SkillsSection";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
 
@@ -75,6 +76,7 @@ export const AboutView: React.FC = () => {
           </div>
         </section>
 
+        <DeliverablesSection />
         <SkillsSection />
         <ExperienceSection />
         <EducationSection />

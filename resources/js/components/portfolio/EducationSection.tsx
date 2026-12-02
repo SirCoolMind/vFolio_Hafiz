@@ -5,21 +5,21 @@ export const EducationSection: React.FC = () => {
   return (
     <section
       id="education"
-      className="section-panel text-white px-5 md:px-12 py-8 md:py-14"
+      className="section-panel text-white px-5 md:px-12 py-6 md:py-9"
     >
       <div className="max-w-7xl mx-auto">
         {/* Editorial-style Numbered Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 lg:gap-6 mb-6 md:mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 lg:gap-6 mb-5 md:mb-7">
           <div>
             <div className="flex items-baseline gap-2 mb-3">
               <span className="text-xs font-mono font-bold tracking-widest text-white/65">
-                (03)
+                (04)
               </span>
               <span className="font-serif italic text-lg text-white/60">
                 the foundation
               </span>
             </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-white">
+            <h2 className="text-4xl md:text-5xl font-light tracking-tight text-white">
               Education <span className="font-bold">&amp; leadership</span>
             </h2>
           </div>

@@ -9,7 +9,6 @@ export interface RichSkill {
   brandColor: string;
   glowColor: string;
   tag: string;
-  badgeStyle: string;
   logoUrl?: string;
   iconType: string;
   experience: string;
@@ -30,6 +29,14 @@ export const SKILL_CATEGORIES = [
 
 export type SkillCategoryType = (typeof SKILL_CATEGORIES)[number];
 
+/** Accent class per stack layer (see .accent-* in app.css), so a colour always means a layer. */
+export const CATEGORY_ACCENT: Record<RichSkill["category"], string> = {
+  "Front-End": "accent-frontend",
+  "Backend & DB": "accent-backend",
+  "DevOps & Tooling": "accent-devops",
+  "AI & Autonomous Tooling": "accent-ai",
+};
+
 export const RICH_SKILLS: RichSkill[] = [
   // ==========================================
   // 1. FRONT-END
@@ -45,7 +52,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#42B883",
     glowColor: "rgba(66, 184, 131, 0.35)",
     tag: "Primary Framework",
-    badgeStyle: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
     logoUrl: "/assets/img/logo/vuejs.png",
     iconType: "vue",
     experience: "4+ Years",
@@ -70,7 +76,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#61DAFB",
     glowColor: "rgba(97, 218, 251, 0.35)",
     tag: "Modern Reactive UI",
-    badgeStyle: "bg-cyan-500/15 text-cyan-400 border-cyan-500/30",
     logoUrl: "/assets/img/logo/react.png",
     iconType: "react",
     experience: "3+ Years",
@@ -95,7 +100,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#BD34FE",
     glowColor: "rgba(189, 52, 254, 0.4)",
     tag: "Build Tool",
-    badgeStyle: "bg-purple-500/15 text-purple-300 border-purple-500/30",
     iconType: "vite",
     experience: "3+ Years",
     proficiency: 95,
@@ -119,7 +123,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#CB3837",
     glowColor: "rgba(203, 56, 55, 0.4)",
     tag: "Package Manager",
-    badgeStyle: "bg-red-500/15 text-red-300 border-red-500/30",
     iconType: "npm",
     experience: "4+ Years",
     proficiency: 96,
@@ -143,7 +146,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#F69220",
     glowColor: "rgba(246, 146, 32, 0.4)",
     tag: "Fast Package Manager",
-    badgeStyle: "bg-amber-500/15 text-amber-300 border-amber-500/30",
     iconType: "pnpm",
     experience: "2+ Years",
     proficiency: 92,
@@ -167,7 +169,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#FF2D20",
     glowColor: "rgba(255, 45, 32, 0.35)",
     tag: "SPA-Alike",
-    badgeStyle: "bg-rose-500/15 text-rose-400 border-rose-500/30",
     logoUrl: "/assets/img/logo/laravel_logo.png",
     iconType: "blade",
     experience: "4+ Years",
@@ -196,7 +197,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#FF2D20",
     glowColor: "rgba(255, 45, 32, 0.4)",
     tag: "Core Mastery",
-    badgeStyle: "bg-red-500/15 text-red-400 border-red-500/30",
     logoUrl: "/assets/img/logo/Laravel.svg",
     iconType: "laravel",
     experience: "4+ Years",
@@ -221,7 +221,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#5FA04E",
     glowColor: "rgba(95, 160, 78, 0.4)",
     tag: "Async Runtime",
-    badgeStyle: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
     logoUrl: "/assets/img/logo/nodejs.png",
     iconType: "nodejs",
     experience: "4+ Years",
@@ -246,7 +245,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#06B6D4",
     glowColor: "rgba(6, 182, 212, 0.4)",
     tag: "1,000+ pgs/sec",
-    badgeStyle: "bg-teal-500/15 text-teal-300 border-teal-500/30",
     iconType: "latex",
     experience: "2+ Years",
     proficiency: 95,
@@ -270,7 +268,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#00758F",
     glowColor: "rgba(0, 117, 143, 0.4)",
     tag: "Relational DB",
-    badgeStyle: "bg-blue-500/15 text-blue-300 border-blue-500/30",
     logoUrl: "/assets/img/logo/mysql.svg",
     iconType: "mysql",
     experience: "4+ Years",
@@ -295,7 +292,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#FFCC00",
     glowColor: "rgba(255, 204, 0, 0.4)",
     tag: "Columnar Analytics",
-    badgeStyle: "bg-yellow-500/15 text-yellow-300 border-yellow-500/30",
     iconType: "clickhouse",
     experience: "2+ Years",
     proficiency: 90,
@@ -319,7 +315,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#3B82F6",
     glowColor: "rgba(59, 130, 246, 0.35)",
     tag: "Relational & Embedded",
-    badgeStyle: "bg-sky-500/15 text-sky-300 border-sky-500/30",
     iconType: "mysql",
     experience: "4+ Years",
     proficiency: 92,
@@ -343,7 +338,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#EF4444",
     glowColor: "rgba(239, 68, 68, 0.4)",
     tag: "In-Memory & Cache",
-    badgeStyle: "bg-rose-500/15 text-rose-400 border-rose-500/30",
     iconType: "redis",
     experience: "3+ Years",
     proficiency: 93,
@@ -367,7 +361,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#10B981",
     glowColor: "rgba(16, 185, 129, 0.35)",
     tag: "NoSQL",
-    badgeStyle: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
     logoUrl: "/assets/img/logo/mongo.png",
     iconType: "mongodb",
     experience: "3+ Years",
@@ -396,7 +389,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#FC6D26",
     glowColor: "rgba(252, 109, 38, 0.4)",
     tag: "CI/CD & Security",
-    badgeStyle: "bg-orange-500/15 text-orange-300 border-orange-500/30",
     iconType: "gitlab",
     experience: "3+ Years",
     proficiency: 94,
@@ -420,7 +412,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#F97316",
     glowColor: "rgba(249, 115, 22, 0.35)",
     tag: "Version Control",
-    badgeStyle: "bg-orange-500/15 text-orange-400 border-orange-500/30",
     logoUrl: "/assets/img/logo/githubdesktop.png",
     iconType: "git",
     experience: "4+ Years",
@@ -445,7 +436,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#FF5D5D",
     glowColor: "rgba(255, 93, 93, 0.4)",
     tag: "Data Pipelines",
-    badgeStyle: "bg-rose-500/15 text-rose-300 border-rose-500/30",
     iconType: "etl",
     experience: "2+ Years",
     proficiency: 91,
@@ -469,7 +459,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#0284C7",
     glowColor: "rgba(2, 132, 199, 0.35)",
     tag: "Containerization",
-    badgeStyle: "bg-sky-500/15 text-sky-400 border-sky-500/30",
     logoUrl: "/assets/img/logo/virtualbox.png",
     iconType: "docker",
     experience: "3+ Years",
@@ -494,7 +483,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#06B6D4",
     glowColor: "rgba(6, 182, 212, 0.35)",
     tag: "Dev Environment",
-    badgeStyle: "bg-cyan-500/15 text-cyan-400 border-cyan-500/30",
     logoUrl: "/assets/img/logo/laragon.png",
     iconType: "laragon",
     experience: "4+ Years",
@@ -519,7 +507,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#F59E0B",
     glowColor: "rgba(245, 158, 11, 0.35)",
     tag: "Server Admin",
-    badgeStyle: "bg-amber-500/15 text-amber-400 border-amber-500/30",
     logoUrl: "/assets/img/logo/linux.png",
     iconType: "linux",
     experience: "4+ Years",
@@ -548,7 +535,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#00F5FF",
     glowColor: "rgba(0, 245, 255, 0.4)",
     tag: "Agentic AI",
-    badgeStyle: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
     iconType: "antigravity",
     experience: "2+ Years",
     proficiency: 98,
@@ -572,7 +558,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#D97757",
     glowColor: "rgba(217, 119, 87, 0.4)",
     tag: "CLI Agent",
-    badgeStyle: "bg-orange-500/15 text-orange-300 border-orange-500/30",
     iconType: "claude",
     experience: "2+ Years",
     proficiency: 97,
@@ -596,7 +581,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#1D72F3",
     glowColor: "rgba(29, 114, 243, 0.4)",
     tag: "Deep Reasoning",
-    badgeStyle: "bg-blue-500/15 text-blue-300 border-blue-500/30",
     iconType: "deepseek",
     experience: "2+ Years",
     proficiency: 95,
@@ -620,7 +604,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#10B981",
     glowColor: "rgba(16, 185, 129, 0.4)",
     tag: "Local Autonomy",
-    badgeStyle: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
     iconType: "local-agent",
     experience: "2+ Years",
     proficiency: 92,
@@ -644,7 +627,6 @@ export const RICH_SKILLS: RichSkill[] = [
     brandColor: "#76B900",
     glowColor: "rgba(118, 185, 0, 0.4)",
     tag: "Nvidia GPU",
-    badgeStyle: "bg-lime-500/15 text-lime-400 border-lime-500/30",
     iconType: "nvidia",
     experience: "2+ Years",
     proficiency: 93,
