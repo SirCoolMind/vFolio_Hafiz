@@ -59,14 +59,20 @@ const useCountUp = (target: number, start: boolean, duration = 1600) => {
   return value;
 };
 
-const Tile: React.FC<{ className?: string; index: number; revealed: boolean; children: React.ReactNode }> = ({
-  className = "",
-  index,
-  revealed,
-  children,
-}) => (
+const Tile: React.FC<{
+  className?: string;
+  index: number;
+  revealed: boolean;
+  /** "accent" tints the tile emerald, for the one result that should stand out */
+  tone?: "plain" | "accent";
+  children: React.ReactNode;
+}> = ({ className = "", index, revealed, tone = "plain", children }) => (
   <div
-    className={`relative flex rounded-2xl md:rounded-3xl border border-white/10 bg-white/[0.02] p-4 md:p-6 hover:border-white/30 transition-[border-color,opacity,transform] duration-500 ease-out ${className}`}
+    className={`relative flex rounded-2xl md:rounded-3xl border p-4 md:p-6 transition-[border-color,opacity,transform] duration-500 ease-out ${
+      tone === "accent"
+        ? "border-emerald-500/35 bg-emerald-500/[0.08] hover:border-emerald-500/60"
+        : "border-white/10 bg-white/[0.02] hover:border-white/30"
+    } ${className}`}
     style={{
       opacity: revealed ? 1 : 0,
       transform: revealed ? "translateY(0)" : "translateY(10px)",
@@ -85,6 +91,8 @@ const Label: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 export const DeliverablesSection: React.FC = () => {
   const [ref, revealed] = useRevealed<HTMLDivElement>();
   const apps = useCountUp(240, revealed);
+  const budget = useCountUp(280, revealed);
+  const people = useCountUp(30, revealed);
 
   return (
     <section id="deliverables" className="section-panel text-white px-4 sm:px-6 md:px-12 py-6 md:py-9">
@@ -137,20 +145,42 @@ export const DeliverablesSection: React.FC = () => {
             </div>
           </Tile>
 
-          <Tile index={2} revealed={revealed} className="flex-col">
-            <Label>Reports</Label>
-            <p className="mt-auto pt-3 text-3xl md:text-4xl font-bold tracking-tight text-white">
-              60<span className="text-emerald-400">×</span>
+          {/* Solo project: the one accent tile, so the trust and the money read first */}
+          <Tile index={2} revealed={revealed} tone="accent" className="col-span-2 lg:col-span-1 flex-col">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-400">Solo dev</span>
+            <p className="relative w-fit mt-auto pt-3 text-3xl md:text-4xl font-bold tracking-tight text-white tabular-nums">
+              <span className="invisible" aria-hidden="true">RM280k</span>
+              <span className="absolute inset-x-0 bottom-0" aria-hidden="true">
+                <span className="text-emerald-400">RM</span>
+                {budget}
+                <span className="text-emerald-400">k</span>
+              </span>
+              <span className="sr-only">RM280,000</span>
             </p>
-            <p className="text-sm text-white/60 mt-1">faster: 3 minutes down to under 3 seconds</p>
+            <p className="text-sm text-white/70 mt-1">project that management trusted me to build alone</p>
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {["High CapEx efficiency", "Direct OpEx savings"].map((t) => (
+                <li
+                  key={t}
+                  className="px-2 py-0.5 rounded-full text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30"
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
           </Tile>
 
-          <Tile index={3} revealed={revealed} className="flex-col">
+          <Tile index={3} revealed={revealed} className="col-span-2 lg:col-span-1 flex-col">
             <Label>Team</Label>
-            <p className="mt-auto pt-3 text-3xl md:text-4xl font-bold tracking-tight text-white tabular-nums">
-              15<span className="text-emerald-400">+</span>
+            <p className="relative w-fit mt-auto pt-3 text-3xl md:text-4xl font-bold tracking-tight text-white tabular-nums">
+              <span className="invisible" aria-hidden="true">30+</span>
+              <span className="absolute inset-x-0 bottom-0" aria-hidden="true">
+                {people}
+                <span className="text-emerald-400">+</span>
+              </span>
+              <span className="sr-only">30 or more</span>
             </p>
-            <p className="text-sm text-white/60 mt-1">developers and interns mentored</p>
+            <p className="text-sm text-white/60 mt-1">people managed: developers, interns and project executives</p>
           </Tile>
 
           <Tile index={4} revealed={revealed} className="col-span-2 flex-col">
@@ -164,8 +194,12 @@ export const DeliverablesSection: React.FC = () => {
 
           <Tile index={5} revealed={revealed} className="col-span-2 flex-col">
             <Label>Quality</Label>
-            <p className="mt-2 text-lg md:text-xl font-semibold tracking-tight text-white">UAT/FAT passed in one session</p>
-            <p className="text-sm text-white/60 mt-1">After I introduced AI-assisted end-to-end testing on a legacy workflow system.</p>
+            <p className="mt-2 text-xl md:text-2xl font-bold tracking-tight text-white leading-snug">
+              UAT/FAT passed in <span className="text-emerald-400">one session</span>
+            </p>
+            <p className="text-sm text-white/60 mt-1">
+              A first for the company, under my leadership, with AI-assisted end-to-end testing on a legacy workflow system.
+            </p>
           </Tile>
         </div>
       </div>
