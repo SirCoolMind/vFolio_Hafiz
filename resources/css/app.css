@@ -387,3 +387,8 @@ html.has-custom-cursor,
 html.has-custom-cursor * {
   cursor: none !important;
 }
+
+/* Mini-HR: the input's rounded frame shows focus (focus-within), so the global ring would double it */
+.minihr-input:focus-visible {
+  outline: none;
+}

@@ -4,7 +4,7 @@ import { CustomCursor } from "./CustomCursor";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 
-const LAST_UPDATED = "31 October 2026";
+const LAST_UPDATED = "20 December 2026";
 
 const linkClass = "underline underline-offset-4 hover:text-white transition-colors";
 
@@ -62,8 +62,12 @@ export const PrivacyView: React.FC = () => (
           opened, the page that sent you here, and the request headers your browser sent.
         </li>
         <li>
+          <strong>Mini-HR questions:</strong> the text of each question you ask the Mini-HR chat, with no IP address or
+          other details about you, so I can see which questions it can't answer yet. The answers aren't stored.
+        </li>
+        <li>
           <strong>Cookies and browser storage:</strong> session and security cookies that keep the contact form working,
-          and your light or dark theme choice.
+          your light or dark theme choice, and your Mini-HR chats, which stay in your browser until you delete them.
         </li>
       </LegalList>
     </LegalSection>
@@ -89,6 +93,9 @@ export const PrivacyView: React.FC = () => (
           .
         </li>
         <li>
+          <strong>An AI model provider</strong> receives your Mini-HR question and the chat so far to write each answer.
+        </li>
+        <li>
           <strong>DigitalOcean</strong> hosts the site and its database.
         </li>
       </LegalList>
@@ -111,8 +118,8 @@ export const PrivacyView: React.FC = () => (
 
     <LegalSection heading="How long I keep it">
       <p>
-        There's no fixed deletion schedule, so contact messages and visit logs stay until I remove them. You can ask me
-        to delete yours at any time.
+        Mini-HR questions are deleted after 90 days. There's no fixed deletion schedule for contact messages and visit
+        logs, so they stay until I remove them. You can ask me to delete yours at any time.
       </p>
     </LegalSection>
 

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
 import { ThemeToggle } from "./wayfinding/ThemeToggle";
+import { MiniHrButton } from "./minihr/MiniHrButton";
 import { useActiveChapterId } from "./wayfinding/useSectionProgress";
 
 interface NavbarProps {
@@ -69,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection: activeProp = "hom
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden xl:flex items-center gap-7 text-xs font-mono tracking-widest uppercase text-white/70">
+          <nav className="hidden xl:flex items-center gap-5 text-xs font-mono tracking-widest uppercase text-white/70">
             {navLinks.map((link) => {
               const isActive = link.href === `/#${activeSection}`;
               return (
@@ -112,6 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection: activeProp = "hom
             </div>
 
             <ThemeToggle />
+            <MiniHrButton />
 
             {/* Mobile Hamburger Toggle */}
             <button
