@@ -9,12 +9,20 @@ use Illuminate\Console\Command;
 
 class MiniHrIndex extends Command
 {
-    protected $signature = 'minihr:index {--fresh : Re-embed every section, not only changed ones}';
+    protected $signature = 'minihr:index
+        {--fresh : Re-embed every section, not only changed ones}
+        {--if-enabled : Do nothing when Mini-HR is disabled (used by the deploy)}';
 
     protected $description = 'Embed resources/knowledge/*.md into knowledge_chunks for Mini-HR';
 
     public function handle(KnowledgeBase $knowledge, AiClient $ai): int
     {
+        if ($this->option('if-enabled') && ! config('minihr.enabled')) {
+            $this->info('Mini-HR is disabled; skipping the index.');
+
+            return self::SUCCESS;
+        }
+
         $model = config('minihr.embed.model');
         $chunks = $knowledge->chunks();
 

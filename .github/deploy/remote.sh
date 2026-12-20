@@ -64,6 +64,8 @@ case "$STEP" in
     "$PHP_BIN" "$COMPOSER_BIN" install --working-dir="$APP" --no-dev --optimize-autoloader --no-interaction --no-progress --prefer-dist
     "$PHP_BIN" "$APP/artisan" migrate --force
     "$PHP_BIN" "$APP/artisan" config:cache
+    # Re-embed changed Mini-HR knowledge sections. A provider outage must not block the deploy.
+    "$PHP_BIN" "$APP/artisan" minihr:index --if-enabled || echo "WARNING: minihr:index failed; Mini-HR keeps the previous index"
     "$PHP_BIN" "$APP/artisan" route:cache
     "$PHP_BIN" "$APP/artisan" view:cache
     ;;

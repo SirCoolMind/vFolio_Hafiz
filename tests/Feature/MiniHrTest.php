@@ -323,6 +323,7 @@ class MiniHrTest extends TestCase
 
         $this->assertNotEmpty($chunks);
         $this->assertNotContains('README.md', array_column($chunks, 'source'));
+        $this->assertNotContains('_questions.md', array_column($chunks, 'source'));
         foreach ($chunks as $chunk) {
             $this->assertStringNotContainsString('@', $chunk['content'], $chunk['heading']);
             $this->assertDoesNotMatchRegularExpression('/\+?60\s?1\d/', $chunk['content'], $chunk['heading']);
@@ -352,6 +353,15 @@ class MiniHrTest extends TestCase
         $this->assertSame(['One', 'Two'], KnowledgeChunk::orderBy('heading')->pluck('heading')->all());
 
         File::deleteDirectory($dir);
+    }
+
+    public function test_index_command_can_skip_when_disabled(): void
+    {
+        config(['minihr.enabled' => false]);
+        Http::fake();
+
+        $this->artisan('minihr:index --if-enabled')->expectsOutputToContain('skipping')->assertSuccessful();
+        Http::assertNothingSent();
     }
 
     public function test_think_filter_handles_tags_split_anywhere(): void

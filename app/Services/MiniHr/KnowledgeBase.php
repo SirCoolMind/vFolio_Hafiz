@@ -19,7 +19,8 @@ class KnowledgeBase
 
         foreach (File::glob(config('minihr.knowledge.path').'/*.md') as $path) {
             $source = basename($path);
-            if (strcasecmp($source, 'README.md') === 0) {
+            // README.md and "_drafts.md"-style files are notes, not knowledge.
+            if (strcasecmp($source, 'README.md') === 0 || str_starts_with($source, '_')) {
                 continue;
             }
 

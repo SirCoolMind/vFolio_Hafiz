@@ -17,7 +17,7 @@ return [
         'url' => rtrim((string) env('MINIHR_CHAT_URL', 'http://127.0.0.1:1234/v1'), '/'),
         'model' => env('MINIHR_CHAT_MODEL', 'qwen3.5-4b'),
         'key' => env('MINIHR_CHAT_KEY'),
-        'temperature' => (float) env('MINIHR_CHAT_TEMPERATURE', 0.3),
+        'temperature' => (float) env('MINIHR_CHAT_TEMPERATURE', 0.5),
         'max_tokens' => (int) env('MINIHR_CHAT_MAX_TOKENS', 450),
         'timeout' => (int) env('MINIHR_CHAT_TIMEOUT', 30),
         // Provider-specific body fields as JSON, e.g. to turn thinking off:

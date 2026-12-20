@@ -4,6 +4,7 @@
 Role: Lead Programmer, took over mid-project.
 - Challenge: inherited a project with misaligned requirements that had to filter placements for 16M+ applicants across 160–240M applications a year by posting criteria.
 - Solution: re-planned delivery and realigned requirements with the client; combined backend logic with database-level processing to sync and filter the data efficiently.
+- Scale: filtering by candidate criteria covers 300,000+ candidates for each job, which means filtering more than 200 GB of data, and results still come back in under a minute.
 - Impact: reliable, accurate processing at national scale and a client relationship built on trust and clear communication.
 
 ## Transaction Analytics Platform (Unijaya, 2025 – present)
@@ -11,9 +12,13 @@ Role: Lead Programmer and Git lead.
 - Challenge: the client's Power BI dashboards took 3 minutes to generate over 14M rows of raw daily transactions.
 - Solution: replaced Power BI with a lean backend and an OLAP database (ClickHouse) suited to the workload; set up full CI/CD with a DevSecOps flow (SAST, DAST, VAPT) on GitLab.
 - Impact: full report generated in under 3 seconds (60× faster) and 14M rows processed in about 1 second. Praised by the client and delivered ahead of schedule.
+- In simple words: he used the right tool for each job. An OLAP database (ClickHouse) handles the reporting and dashboard modules for high throughput, while a regular relational database (RDBMS) keeps handling the transactional modules.
 
 ## RM280k solo project (Unijaya)
-Management trusted Hafiz to build an RM280k project on his own as the solo developer. Delivering it alone gave the company high CapEx efficiency and direct OpEx savings compared with staffing a full team.
+Management trusted Hafiz to build an RM280k project on his own as the solo developer, which gave the company high CapEx efficiency and direct OpEx savings compared with staffing a full team.
+- What it does: integrates AI into a workflow module. The AI generates answers with citations, retrieving sources from newspapers and social media and transcribing live video.
+- Hafiz also handled the technical discussions and requirements with both the client and Google, as the project included a collaboration with Google Cloud.
+- The client asked for rapid development, with only 3 weeks of development time. Within 4 months Hafiz delivered everything, from business requirements (BRS) gathering to FAT on the production server.
 
 ## Registration & Reporting Platform (Unijaya, 2025 – present)
 - Challenge: a large core module needed new forms and features, and dashboards had to handle many criteria types across in-house, external and reporting views.
@@ -29,6 +34,7 @@ Management trusted Hafiz to build an RM280k project on his own as the solo devel
 Role: Developer, then Lead Developer for Phase 2.
 - Challenge: manage 40+ vehicles and 2,000+ passengers with a complex prospect-to-passenger workflow and weekly rostering.
 - Solution: built from scratch with a team of 3, with real-time tracking, status updates, notifications and multi-layered validation; led Phase 2 maintenance and enhancements.
+- Scale: 2,000+ passengers on a mobile app, 40+ drivers, and 30+ staff in each of 16 branches. The system tracks 40 vehicles every second and sends onboarding and offboarding notifications to 2,000+ passengers.
 - Impact: won Innovation of the Year 2024 in Singapore.
 - Tech: Laravel, Vue.js, Node.js, GitLab.
 
