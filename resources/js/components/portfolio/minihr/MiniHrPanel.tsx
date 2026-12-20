@@ -10,6 +10,7 @@ const GREETING = "Hi, I'm Mini-HR, an AI assistant for Hafiz Ruslan's work. Feel
 const STARTERS = ["What has Hafiz led?", "Biggest system he built?", "What's his tech stack?", "Expected salary and notice period?"];
 const MAX_CHARS = 500;
 const CONTACT_MARKER = /\[\[\s*contact\s*\]\]/i;
+const ASK_MARKER = /\[\[\s*ask\s*:/i;
 
 const asked = (c?: Conversation | null) => (c ? c.messages.filter((m) => m.role === "user").length : 0);
 
@@ -440,10 +441,17 @@ export default function MiniHrPanel({ open, limit, onClose }: Props) {
                     ))}
                   </span>
                 ) : (
-                  <Answer text={m.content} contact={contact} card={!!m.card} streaming={streaming} />
+                  <Answer
+                    text={m.content}
+                    contact={contact}
+                    card={!!m.card}
+                    streaming={streaming}
+                    onAsk={send}
+                    askDisabled={disabled}
+                  />
                 )}
                 {/* Answers that send the visitor to Hafiz (personal, unknown, contact) cite nothing. */}
-                {!streaming && !m.card && !CONTACT_MARKER.test(m.content) && m.sources && m.sources.length > 0 && (
+                {!streaming && !m.card && !CONTACT_MARKER.test(m.content) && !ASK_MARKER.test(m.content) && m.sources && m.sources.length > 0 && (
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {m.sources.map((s) => (
                       <span key={s} className="inline-flex items-center gap-1 max-w-full px-2 py-0.5 rounded-md border border-white/10 bg-white/[0.03] text-[11px] font-mono text-white/55">

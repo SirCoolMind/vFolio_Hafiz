@@ -1,10 +1,12 @@
 import React from "react";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { CornerDownRight, Mail, MessageCircle, Phone } from "lucide-react";
 import type { Contact } from "./store";
 
 const MARKER = /\[\[\s*contact\s*\]\]/i;
-// While streaming, hide a marker that has only partly arrived ("[[cont").
-const PARTIAL_MARKER = /\[\[?[a-z\s]*\]?$/i;
+// Suggested questions: [[ask: What are his hobbies?]] becomes a tappable chip.
+const ASK = /\[\[\s*ask\s*:\s*([^\]\n]+?)\s*\]\]/gi;
+// While streaming, hide a marker that has only partly arrived ("[[cont", "[[ask: What a").
+const PARTIAL_MARKER = /\[(?:\[[^\]\n]*\]?)?$/;
 const LIST_ITEM = /^\s*(?:[-*•]|\d+[.)])\s+(.*)$/;
 
 /** **bold** and `code` inside a line. Text is rendered as React nodes, never as HTML. */
@@ -119,14 +121,21 @@ const tidy = (text: string) =>
     .replace(/\s+(?:in|from) the (?:facts|notes|context)(?: (?:provided|given|above|I have))?/gi, "")
     .replace(/[ \t]+([.,!?:])/g, "$1");
 
-/** An assistant answer: Markdown text plus the contact card where the model placed [[contact]], or at the end. */
-export const Answer: React.FC<{ text: string; contact: Contact | null; card?: boolean; streaming?: boolean }> = ({
-  text,
-  contact,
-  card,
-  streaming,
-}) => {
-  const clean = tidy(streaming ? text.replace(PARTIAL_MARKER, "") : text);
+interface AnswerProps {
+  text: string;
+  contact: Contact | null;
+  card?: boolean;
+  streaming?: boolean;
+  /** Ask a suggested question; chips are hidden without it. */
+  onAsk?: (question: string) => void;
+  askDisabled?: boolean;
+}
+
+/** An assistant answer: Markdown text, the contact card where the model placed [[contact]] (or at the end), then question chips. */
+export const Answer: React.FC<AnswerProps> = ({ text, contact, card, streaming, onAsk, askDisabled }) => {
+  const raw = streaming ? text.replace(PARTIAL_MARKER, "") : text;
+  const asks = Array.from(new Set(Array.from(raw.matchAll(ASK), (m) => m[1].trim()))).slice(0, 6);
+  const clean = tidy(raw.replace(ASK, "").replace(/\n{3,}/g, "\n\n"));
   const parts = clean.split(MARKER);
   const showCards = !!contact && (card || streaming);
 
@@ -139,6 +148,22 @@ export const Answer: React.FC<{ text: string; contact: Contact | null; card?: bo
         </React.Fragment>
       ))}
       {card && contact && parts.length === 1 && !streaming && <ContactCard contact={contact} />}
+      {onAsk && asks.length > 0 && (
+        <div className="flex flex-wrap gap-2 pt-1">
+          {asks.map((q) => (
+            <button
+              key={q}
+              type="button"
+              onClick={() => onAsk(q)}
+              disabled={askDisabled || streaming}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/[0.06] hover:bg-emerald-400/[0.12] hover:border-emerald-400/60 text-[13px] text-white text-left transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <CornerDownRight className="w-3.5 h-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+              <span>{q}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
