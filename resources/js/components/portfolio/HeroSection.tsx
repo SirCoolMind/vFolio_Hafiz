@@ -16,10 +16,13 @@ const FirefighterTip: React.FC = () => {
     const tip = tipRef.current;
     if (!tip) return;
     const margin = 16;
+    // On wide screens the fixed chapter rail covers the left edge, so keep clear of it too.
+    const rail = document.querySelector('aside[aria-label="Page sections"]')?.getBoundingClientRect();
+    const minLeft = rail && rail.width > 0 ? Math.max(margin, rail.right + 12) : margin;
     const rect = tip.getBoundingClientRect();
     const left = rect.left - shift;
     const right = rect.right - shift;
-    if (left < margin) setShift(margin - left);
+    if (left < minLeft) setShift(minLeft - left);
     else if (right > window.innerWidth - margin) setShift(window.innerWidth - margin - right);
     else setShift(0);
   };
@@ -30,15 +33,15 @@ const FirefighterTip: React.FC = () => {
       aria-describedby="firefighter-tip"
       onMouseEnter={fit}
       onFocus={fit}
-      className="group/tip relative font-medium text-white border-b border-dashed border-white/50 pb-0.5 cursor-help focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-sm"
+      className="group/tip relative font-medium italic text-white border-b border-dashed border-white/50 pb-0.5 cursor-help focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-sm"
     >
-      firefighter
+      &ldquo;firefighter&rdquo;
       <span
         ref={tipRef}
         id="firefighter-tip"
         role="tooltip"
         style={{ marginLeft: shift }}
-        className="pointer-events-none absolute left-1/2 bottom-full mb-3 w-64 -translate-x-1/2 translate-y-1 rounded-xl bg-white px-4 py-3 text-sm font-normal leading-snug text-black shadow-xl opacity-0 transition-[opacity,transform] duration-200 group-hover/tip:opacity-100 group-hover/tip:translate-y-0 group-focus/tip:opacity-100 group-focus/tip:translate-y-0"
+        className="pointer-events-none absolute left-1/2 bottom-full mb-3 w-64 -translate-x-1/2 translate-y-1 rounded-xl bg-white px-4 py-3 text-sm font-normal not-italic leading-snug text-black shadow-xl opacity-0 transition-[opacity,transform] duration-200 group-hover/tip:opacity-100 group-hover/tip:translate-y-0 group-focus/tip:opacity-100 group-focus/tip:translate-y-0"
       >
         When something breaks under pressure, I&apos;m the one who jumps in, finds the root cause and gets it running again.
         <span
@@ -69,17 +72,15 @@ export const HeroSection: React.FC = () => {
             {/* Availability Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-white/5 text-xs font-mono tracking-widest uppercase text-white/80 w-fit mb-6">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span>Open for High-Impact Contracts &amp; Engineering</span>
+              <span>Available to hire after 25th February 2027</span>
             </div>
 
             {/* Main Big Statement Headline */}
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[clamp(3rem,4.6vw,4.2rem)] leading-[1.08] tracking-tight font-light mb-6 text-balance">
-              <span className="font-serif italic text-white/80">I&apos;m an</span>{" "}
-              <span className="font-bold text-white tracking-tighter whitespace-nowrap">AI-assisted</span>{" "}
+              <span className="font-serif italic text-white/80">I&apos;m a</span>{" "}
+              <span className="font-bold text-white tracking-tighter whitespace-nowrap">Senior AI-assisted</span>{" "}
               <span className="font-bold text-white tracking-tighter whitespace-nowrap">full-stack</span>{" "}
-              <span className="font-bold text-white tracking-tighter">developer</span>{" "}
-              <span className="font-serif italic text-white/80">&amp;</span>{" "}
-              <span className="font-bold text-white tracking-tighter">software engineer</span>
+              <span className="font-bold text-white tracking-tighter">developer</span>
             </h1>
 
             {/* Narrative Bio */}
@@ -88,7 +89,8 @@ export const HeroSection: React.FC = () => {
               <span className="font-medium text-white border-b border-white/40 pb-0.5">PHP &amp; Laravel</span>,{" "}
               <span className="font-medium text-white border-b border-white/40 pb-0.5">Vue.js</span> and{" "}
               <span className="font-medium text-white border-b border-white/40 pb-0.5">Node.js</span>, and put{" "}
-              <span className="font-medium text-white border-b border-white/40 pb-0.5">AI</span> to work across the whole delivery cycle, from requirements to testing, to ship faster without cutting corners. I&apos;m a good{" "}
+              <span className="font-semibold text-white border-b border-white/40 pb-0.5">AI</span> and{" "}
+              <span className="font-semibold text-white border-b border-white/40 pb-0.5">Agentic Workflows</span> to work across the whole delivery cycle, from requirements to testing, to ship faster without cutting corners. I&apos;m a good{" "}
               <FirefighterTip />{" "}
               as well.
             </p>

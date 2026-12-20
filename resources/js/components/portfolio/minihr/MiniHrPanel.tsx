@@ -21,7 +21,8 @@ const hours = (seconds = 3600) => {
   return h === 1 ? "1 hour" : `${h} hours`;
 };
 
-const isDesktop = () => window.matchMedia("(min-width: 768px)").matches;
+const DESKTOP_QUERY = "(min-width: 768px)";
+const isDesktop = () => window.matchMedia(DESKTOP_QUERY).matches;
 
 interface Props {
   open: boolean;
@@ -52,18 +53,26 @@ export default function MiniHrPanel({ open, limit, onClose }: Props) {
   const full = count >= limit;
   const busy = streamingId !== null;
 
-  // Focus the box on open; lock page scroll on phones where the chat is full screen.
+  // Focus the box on open. Below 768px the chat is full screen: the chat list starts closed
+  // (as a drawer) and the page behind stops scrolling. Follow the window if it is resized.
   useEffect(() => {
     if (!open) return;
     const t = window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 60);
     const prev = document.body.style.overflow;
-    if (!isDesktop()) document.body.style.overflow = "hidden";
+    const mq = window.matchMedia(DESKTOP_QUERY);
+    const apply = () => {
+      setSidebar(mq.matches);
+      document.body.style.overflow = mq.matches ? prev : "hidden";
+    };
+    apply();
+    mq.addEventListener("change", apply);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => {
       window.clearTimeout(t);
+      mq.removeEventListener("change", apply);
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
     };
