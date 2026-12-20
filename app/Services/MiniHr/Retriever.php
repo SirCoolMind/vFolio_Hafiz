@@ -41,7 +41,10 @@ class Retriever
             ->unique('id')
             ->values();
 
+        // Source chips only for sections nearly as relevant as the best match.
+        $best = $retrieved->first()[1] ?? 0;
         $sources = $retrieved
+            ->filter(fn ($pair) => $pair[1] >= $best - $config['source_margin'])
             ->take($config['max_sources'])
             ->map(fn ($pair) => $pair[0]->heading)
             ->values()

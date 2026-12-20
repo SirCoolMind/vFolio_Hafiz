@@ -30,9 +30,11 @@ return [
         'model' => env('MINIHR_EMBED_MODEL', 'text-embedding-embeddinggemma-300m'),
         'key' => env('MINIHR_EMBED_KEY'),
         'timeout' => (int) env('MINIHR_EMBED_TIMEOUT', 15),
-        // EmbeddingGemma's recommended prompts. Set both to "{text}" for models without prefixes.
-        'query_template' => env('MINIHR_EMBED_QUERY_TEMPLATE', 'task: search result | query: {text}'),
-        'document_template' => env('MINIHR_EMBED_DOCUMENT_TEMPLATE', 'title: {title} | text: {text}'),
+        // Prompt wrappers the embedding model expects ("\n" in .env becomes a newline).
+        // EmbeddingGemma: "task: search result | query: {text}" and "title: {title} | text: {text}"
+        // Qwen3-Embedding: "Instruct: <task>\nQuery: {text}" for questions, plain "{title}\n{text}" for documents
+        'query_template' => str_replace('\\n', "\n", (string) env('MINIHR_EMBED_QUERY_TEMPLATE', 'task: search result | query: {text}')),
+        'document_template' => str_replace('\\n', "\n", (string) env('MINIHR_EMBED_DOCUMENT_TEMPLATE', 'title: {title} | text: {text}')),
     ],
 
     'knowledge' => [
@@ -43,6 +45,8 @@ return [
         'min_score' => (float) env('MINIHR_MIN_SCORE', 0.40),
         // How many retrieved sections are shown as source chips under an answer.
         'max_sources' => 3,
+        // ...and only those scoring within this margin of the best one.
+        'source_margin' => (float) env('MINIHR_SOURCE_MARGIN', 0.06),
     ],
 
     'limits' => [

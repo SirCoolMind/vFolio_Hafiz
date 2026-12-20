@@ -32,6 +32,9 @@ class MiniHrTest extends TestCase
             'minihr.chat.url' => 'http://ai.test/v1',
             'minihr.embed.url' => 'http://ai.test/v1',
             'minihr.embed.model' => 'test-embed',
+            'minihr.embed.query_template' => 'task: search result | query: {text}',
+            'minihr.embed.document_template' => 'title: {title} | text: {text}',
+            'minihr.knowledge.top_k' => 6,
             'minihr.knowledge.pinned' => ['profile.md'],
             'minihr.knowledge.min_score' => 0.5,
         ]);
