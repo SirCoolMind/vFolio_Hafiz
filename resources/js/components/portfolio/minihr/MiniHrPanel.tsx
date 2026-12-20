@@ -9,6 +9,7 @@ import { MAX_CONVERSATIONS, miniHr, useMiniHr, type Conversation } from "./store
 const GREETING = "Hi, I'm Mini-HR, an AI assistant for Hafiz Ruslan's work. Feel free to ask anything about his career.";
 const STARTERS = ["What has Hafiz led?", "Biggest system he built?", "What's his tech stack?", "Expected salary and notice period?"];
 const MAX_CHARS = 500;
+const CONTACT_MARKER = /\[\[\s*contact\s*\]\]/i;
 
 const asked = (c?: Conversation | null) => (c ? c.messages.filter((m) => m.role === "user").length : 0);
 
@@ -315,7 +316,7 @@ export default function MiniHrPanel({ open, limit, onClose }: Props) {
       exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
       style={{ transformOrigin: "top right" }}
-      className="minihr-panel fixed z-50 inset-0 md:inset-auto md:top-[84px] md:right-[max(1.5rem,calc((100vw-80rem)/2+3rem))] md:w-[760px] md:max-w-[calc(100vw-3rem)] md:h-[560px] md:max-h-[calc(100dvh-104px)] h-[100dvh] flex bg-panel text-white md:rounded-2xl md:border md:border-white/15 md:shadow-[0_24px_80px_-20px_rgba(0,0,0,0.55)] overflow-hidden"
+      className="minihr-panel fixed z-50 inset-0 md:inset-auto md:top-[84px] md:right-12 md:w-[760px] md:max-w-[calc(100vw-3rem)] md:h-[560px] md:max-h-[calc(100dvh-104px)] h-[100dvh] flex bg-panel text-white md:rounded-2xl md:border md:border-white/15 md:shadow-[0_24px_80px_-20px_rgba(0,0,0,0.55)] overflow-hidden"
     >
       {/* Conversation list: side column on desktop, slide-over drawer on phones */}
       <AnimatePresence initial={false}>
@@ -432,7 +433,8 @@ export default function MiniHrPanel({ open, limit, onClose }: Props) {
                 ) : (
                   <Answer text={m.content} contact={contact} card={!!m.card} streaming={streaming} />
                 )}
-                {!streaming && m.sources && m.sources.length > 0 && (
+                {/* Answers that send the visitor to Hafiz (personal, unknown, contact) cite nothing. */}
+                {!streaming && !m.card && !CONTACT_MARKER.test(m.content) && m.sources && m.sources.length > 0 && (
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {m.sources.map((s) => (
                       <span key={s} className="inline-flex items-center gap-1 max-w-full px-2 py-0.5 rounded-md border border-white/10 bg-white/[0.03] text-[11px] font-mono text-white/55">

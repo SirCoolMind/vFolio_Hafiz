@@ -47,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection: activeProp = "hom
             : "py-6 bg-transparent"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+        <div className="w-full px-6 md:px-12 flex items-center justify-between gap-3 xl:gap-6">
           {/* Monogram Brand */}
           <a
             href="/#home"
@@ -63,8 +63,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection: activeProp = "hom
               <span className="font-sans font-medium text-xs tracking-wider text-white uppercase whitespace-nowrap group-hover:tracking-widest transition-all">
                 Hafiz Ruslan
               </span>
-              <span className="text-[9px] font-mono text-white/60 tracking-wider whitespace-nowrap">
-                AI-Assisted Full-Stack Dev
+              <span className="text-[9px] leading-[1.35] font-mono text-white/60 tracking-wider whitespace-nowrap">
+                Senior AI-Assisted<br className="sm:hidden" /> Full-Stack Dev
               </span>
             </div>
           </a>
